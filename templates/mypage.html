@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GolfSpotKorea - My Page</title>
+  <link rel="stylesheet" href="/static/style.css?v=20260326g" />
+</head>
+<body class="home-page">
+  <header class="topbar">
+    <div class="home-hero-bg" aria-hidden="true">
+      <span class="home-hero-blob blob-blue"></span>
+      <span class="home-hero-blob blob-cobalt"></span>
+      <span class="home-hero-blob blob-sky"></span>
+      <span class="home-hero-blob blob-green"></span>
+    </div>
+    <div class="home-hero-content">
+      <div class="home-hero-brand">
+        <h1>MY PAGE</h1>
+        <p>나의 방문기록과 즐겨찾기</p>
+      </div>
+      <nav>
+        <a href="/">골프장 검색</a>
+        <a href="/mypage">My Page</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ① 내 방문 기록 (⭐ 가본곳 체크된 골프장 아코디언 테이블) -->
+    <section class="filters">
+      <h2>📋 내 방문 기록
+        <small class="section-sub">⭐ 가본곳으로 체크한 골프장 &mdash; 행을 클릭하면 상세 정보와 방문기록 추가</small>
+      </h2>
+      <div class="vc-toolbar">
+        <label class="vc-toolbar-check">
+          <input type="checkbox" id="visitedSelectAll" />
+          <span>전체 선택</span>
+        </label>
+        <button type="button" class="btn" id="deleteSelectedVisitedBtn">선택 삭제</button>
+      </div>
+      <p id="visitedCoursesEmpty" style="color:#94a3b8;font-size:13px;margin-top:8px;display:none;">
+        별표(⭐)로 표시한 골프장이 없습니다. 골프장 탐색 화면에서 ⭐ 버튼을 눌러 추가하세요.
+      </p>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table class="vc-table">
+          <thead>
+            <tr>
+              <th>선택</th>
+              <th>골프장</th>
+              <th>마크</th>
+              <th>평점</th>
+              <th>거리</th>
+              <th>유형</th>
+              <th>홀수</th>
+              <th>세부종류</th>
+              <th>주중가</th>
+              <th>소재지</th>
+              <th>총면적</th>
+              <th>삭제</th>
+            </tr>
+          </thead>
+          <tbody id="visitedCoursesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+
+  </main>
+
+  <script src="/static/mypage.js?v=20260326g"></script>
+</body>
+</html>

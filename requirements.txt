@@ -1,3 +1,8 @@
+# GolfSpotKorea 의존성
+flask>=3.0.0
+python-dotenv>=1.0.1
+openpyxl>=3.1.5
+
 # GitHub Actions 자동 발송을 위한 의존성
 requests
 beautifulsoup4

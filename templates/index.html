@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GolfSpotKorea</title>
+  <link rel="stylesheet" href="/static/style.css?v=20260326h" />
+  <!-- 서버에서 주입한 네이버 지도 Client ID를 meta 태그에 담아 JS 린터 오류를 방지한다. -->
+  <meta name="naver-map-client-id" content="{{ naver_map_client_id }}">
+  <script>
+    // meta 태그에서 Client ID를 읽어 전역 변수로 설정한다.
+    window.NAVER_MAP_CLIENT_ID = (document.querySelector('meta[name="naver-map-client-id"]') || {}).content || '';
+  </script>
+  <script src="/static/naver-map-loader.js?v=20260323b"></script>
+</head>
+<body class="home-page">
+  <header class="topbar">
+    <div class="home-hero-bg" aria-hidden="true">
+      <span class="home-hero-blob blob-blue"></span>
+      <span class="home-hero-blob blob-cobalt"></span>
+      <span class="home-hero-blob blob-sky"></span>
+      <span class="home-hero-blob blob-green"></span>
+    </div>
+    <div class="home-hero-content">
+      <div class="home-hero-brand">
+        <h1>GOLF SPOT OF KOREA</h1>
+        <p>나의 코스를 기록하고 도전한다</p>
+      </div>
+      <nav>
+        <a href="/">골프장 검색</a>
+        <a href="/mypage">My Page</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% if not naver_map_enabled %}
+    <section class="filters" style="margin-bottom: 12px; border: 1px solid #f59e0b;">
+      <h2>네이버 지도 설정 필요</h2>
+      <p style="margin: 8px 0 0; color: #92400e;">
+        환경변수 <strong>NAVER_MAP_CLIENT_ID</strong> 를 설정해야 지도가 표시됩니다.
+      </p>
+    </section>
+    {% endif %}
+
+    <section class="filters">
+      <h2>검색 조건</h2>
+      <div class="grid-3">
+        <label>권역
+          <select id="regionGroupSelect"></select>
+        </label>
+        <label>지역
+          <select id="regionSelect"></select>
+        </label>
+        <label>시
+          <select id="citySelect"></select>
+        </label>
+      </div>
+
+      <div class="grid-3">
+        <label>정렬 기준
+          <select id="sortBySelect">
+            <option value="distance">거리순(한화장교빌딩 기준)</option>
+            <option value="price">월별 가격순(주중)</option>
+            <option value="rating">평점순</option>
+          </select>
+        </label>
+        <label>정렬 방향
+          <select id="orderSelect">
+            <option value="asc">오름차순</option>
+            <option value="desc">내림차순</option>
+          </select>
+        </label>
+        <button id="searchBtn" class="btn">조회</button>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="map-panel">
+        <div id="mapTypeTabs" class="map-type-tabs"></div>
+        <div id="map"></div>
+      </div>
+      <div class="list-wrap">
+        <h3 id="resultTitle">검색 결과</h3>
+        <ul id="resultList"></ul>
+        <div id="pagination" class="pagination" aria-label="검색결과 페이지 이동"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/index.js?v=20260326j"></script>
+</body>
+</html>
